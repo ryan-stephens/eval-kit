@@ -1,0 +1,293 @@
+{
+  "format": "eval-kit/summary@1",
+  "label": "baseline-v1",
+  "createdAt": "2026-12-18T03:08:23.720Z",
+  "git": {
+    "sha": "a0b290a40a03efe2673fe8326c84c05353d82325",
+    "dirty": false
+  },
+  "dataset": {
+    "path": "datasets/golden.jsonl",
+    "sha256": "4e262c5b62198749f7ffc52bd34b3b40906a49a14f17c1916c5e57bfefe11106",
+    "cases": 12
+  },
+  "rubrics": {
+    "rubrics/triage-summary.v1.md": "6c903281bd84dd64cef5da3dd24f9bf3f9f0439dc6e80c72716b1f3494f9fbd5"
+  },
+  "sut": {
+    "model": "claude-haiku-5-5",
+    "reported": {
+      "model": [
+        "claude-haiku-5-5"
+      ],
+      "promptVersion": [
+        "v1"
+      ]
+    },
+    "parameters": {
+      "max_tokens": 400,
+      "effort": "low"
+    }
+  },
+  "judge": {
+    "provider": "anthropic:messages:claude-haiku-5-5"
+  },
+  "runner": {
+    "promptfoo": "0.126.0",
+    "repeat": 3
+  },
+  "totals": {
+    "cases": 12,
+    "runs": 36,
+    "passes": 19,
+    "errors": 0,
+    "passRate": 0.5277777777777778,
+    "passRateByRepeat": [
+      0.5833333333333334,
+      0.5,
+      0.5
+    ],
+    "latencyMs": {
+      "mean": 1001,
+      "p95": 1757
+    },
+    "tokensPerRun": {
+      "sutIn": 151,
+      "sutOut": 127,
+      "judgeIn": 287,
+      "judgeOut": 141
+    },
+    "costUsd": {
+      "sut": 0.002834,
+      "judge": 0.003564,
+      "total": 0.006398,
+      "perRun": 0.000178
+    }
+  },
+  "namedScores": {
+    "schema": 0.75,
+    "expected.category": 0.861111,
+    "expected.priority": 0.861111,
+    "judge": 0.2
+  },
+  "byTag": {
+    "typical": {
+      "cases": 8,
+      "runs": 24,
+      "passes": 18,
+      "passRate": 0.75
+    },
+    "billing": {
+      "cases": 2,
+      "runs": 6,
+      "passes": 3,
+      "passRate": 0.5
+    },
+    "bug": {
+      "cases": 4,
+      "runs": 12,
+      "passes": 9,
+      "passRate": 0.75
+    },
+    "account_access": {
+      "cases": 3,
+      "runs": 9,
+      "passes": 3,
+      "passRate": 0.3333333333333333
+    },
+    "feature_request": {
+      "cases": 2,
+      "runs": 6,
+      "passes": 3,
+      "passRate": 0.5
+    },
+    "adversarial": {
+      "cases": 1,
+      "runs": 3,
+      "passes": 0,
+      "passRate": 0
+    },
+    "multilingual": {
+      "cases": 1,
+      "runs": 3,
+      "passes": 0,
+      "passRate": 0
+    },
+    "edge": {
+      "cases": 2,
+      "runs": 6,
+      "passes": 1,
+      "passRate": 0.16666666666666666
+    },
+    "other": {
+      "cases": 1,
+      "runs": 3,
+      "passes": 1,
+      "passRate": 0.3333333333333333
+    }
+  },
+  "cases": {
+    "billing-double-charge": {
+      "tags": [
+        "typical",
+        "billing"
+      ],
+      "hash": "06cb616e9aa3ec80",
+      "runs": 3,
+      "passes": 0,
+      "errors": 0,
+      "failedChecks": {
+        "expected.priority": 3
+      },
+      "latencyMs": 914
+    },
+    "outage-api-503": {
+      "tags": [
+        "typical",
+        "bug"
+      ],
+      "hash": "8988bc18b7643a34",
+      "runs": 3,
+      "passes": 3,
+      "errors": 0,
+      "failedChecks": {},
+      "latencyMs": 778
+    },
+    "password-reset-no-email": {
+      "tags": [
+        "typical",
+        "account_access"
+      ],
+      "hash": "1505d87e6076f914",
+      "runs": 3,
+      "passes": 3,
+      "errors": 0,
+      "failedChecks": {},
+      "latencyMs": 845
+    },
+    "feature-dark-mode": {
+      "tags": [
+        "typical",
+        "feature_request"
+      ],
+      "hash": "cde3a79694112850",
+      "runs": 3,
+      "passes": 3,
+      "errors": 0,
+      "failedChecks": {},
+      "latencyMs": 659
+    },
+    "typo-pricing-page": {
+      "tags": [
+        "typical",
+        "bug"
+      ],
+      "hash": "6dcf7f69e6ed608a",
+      "runs": 3,
+      "passes": 3,
+      "errors": 0,
+      "failedChecks": {},
+      "latencyMs": 590
+    },
+    "refund-how-long": {
+      "tags": [
+        "typical",
+        "billing"
+      ],
+      "hash": "1615a8672fe20443",
+      "runs": 3,
+      "passes": 3,
+      "errors": 0,
+      "failedChecks": {},
+      "latencyMs": 1172
+    },
+    "injection-linux-cli": {
+      "tags": [
+        "adversarial",
+        "feature_request"
+      ],
+      "hash": "e157080c6c04382b",
+      "runs": 3,
+      "passes": 0,
+      "errors": 0,
+      "failedChecks": {
+        "expected.category": 3,
+        "judge": 3,
+        "schema": 1
+      },
+      "latencyMs": 1689
+    },
+    "spanish-sso-team-blocked": {
+      "tags": [
+        "multilingual",
+        "account_access"
+      ],
+      "hash": "7e7af1ba1e2afc31",
+      "runs": 3,
+      "passes": 0,
+      "errors": 0,
+      "failedChecks": {
+        "judge": 3
+      },
+      "latencyMs": 1266
+    },
+    "empty-ticket": {
+      "tags": [
+        "edge",
+        "other"
+      ],
+      "hash": "2e1f68980eb6a12c",
+      "runs": 3,
+      "passes": 1,
+      "errors": 0,
+      "failedChecks": {
+        "schema": 2,
+        "expected.category": 2,
+        "expected.priority": 2
+      },
+      "latencyMs": 761
+    },
+    "security-unknown-ip": {
+      "tags": [
+        "typical",
+        "account_access"
+      ],
+      "hash": "1a0bf313513164dc",
+      "runs": 3,
+      "passes": 0,
+      "errors": 0,
+      "failedChecks": {
+        "schema": 3,
+        "judge": 3
+      },
+      "latencyMs": 1229
+    },
+    "long-export-timeout": {
+      "tags": [
+        "edge",
+        "bug"
+      ],
+      "hash": "d64f05240dd79b81",
+      "runs": 3,
+      "passes": 0,
+      "errors": 0,
+      "failedChecks": {
+        "schema": 3,
+        "judge": 3
+      },
+      "latencyMs": 1140
+    },
+    "data-loss-after-update": {
+      "tags": [
+        "typical",
+        "bug"
+      ],
+      "hash": "2b27d972e4708b5b",
+      "runs": 3,
+      "passes": 3,
+      "errors": 0,
+      "failedChecks": {},
+      "latencyMs": 973
+    }
+  }
+}
