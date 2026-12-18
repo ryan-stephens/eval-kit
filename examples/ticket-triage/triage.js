@@ -17,7 +17,8 @@ export async function triage(ticket) {
   });
   const body = await res.json();
   if (!res.ok) throw new Error(`Anthropic ${res.status}: ${body.error?.message ?? 'request failed'}`);
-  const text = body.content.filter((b) => b.type === 'text').map((b) => b.text).join('').trim();
+  const text = body.content.filter((b) => b.type === 'text').map((b) => b.text).join('').trim()
+    .replace(/^```(?:json)?\s*([\s\S]*?)\s*```$/, '$1'); // tolerate a fenced reply
   let result = null;
   try { result = JSON.parse(text); } catch {}
   return {
