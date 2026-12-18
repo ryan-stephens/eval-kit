@@ -1,0 +1,50 @@
+# Jobs for Claude Code, started from an issue or comment that mentions @claude
+# (Muse opens these through the GitHub connector). Only Ryan's own issues and
+# comments start a run. Claude works on a branch; it never pushes to main or
+# deploys: Coolify and Codemagic build main only.
+name: Claude Code
+
+on:
+  issue_comment:
+    types: [created]
+  pull_request_review_comment:
+    types: [created]
+  issues:
+    types: [opened, assigned]
+  pull_request_review:
+    types: [submitted]
+
+concurrency:
+  group: claude-${{ github.event.issue.number || github.event.pull_request.number }}
+  cancel-in-progress: false
+
+jobs:
+  claude:
+    if: |
+      github.actor == 'ryan-stephens' && (
+        (github.event_name == 'issue_comment' && contains(github.event.comment.body, '@claude')) ||
+        (github.event_name == 'pull_request_review_comment' && contains(github.event.comment.body, '@claude')) ||
+        (github.event_name == 'pull_request_review' && contains(github.event.review.body, '@claude')) ||
+        (github.event_name == 'issues' && (contains(github.event.issue.body, '@claude') || contains(github.event.issue.title, '@claude')))
+      )
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+      id-token: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          claude_args: |
+            --allowedTools "Bash(npm:*),Bash(pnpm:*),Bash(node:*),Bash(npx:*),Bash(gh pr create:*),Bash(gh pr view:*)"
+            --append-system-prompt "You are running a job Ryan or his agent Muse filed as a GitHub issue. Work on a new branch and never push to main. Before finishing, run the checks: npm test. When you changed code, open a pull request with gh pr create linking the issue, then reply on the issue with: a plain-language summary, files changed, the checks you ran and their result, and the PR link. For analysis-only requests, answer on the issue and change nothing. Never print secrets or real personal data."
