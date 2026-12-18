@@ -1,0 +1,3 @@
+# CLI adapter: run the command once per case; stdout is the output. Reports no tokens or cost.
+id: 'exec: node ../cli.js'
+label: ticket-triage-cli

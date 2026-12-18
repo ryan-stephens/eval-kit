@@ -1,0 +1,16 @@
+# yaml-language-server: $schema=https://promptfoo.dev/config-schema.json
+# Tests come from datasets/golden.jsonl via eval-kit (eval-kit.json); don't add `tests:` here.
+description: ticket-triage
+prompts:
+  - '{{ticket}}'            # the raw ticket; the system under test owns its prompt
+providers:
+  - file://adapters/http.yaml
+defaultTest:
+  assert:                   # deterministic checks on every case, cheapest first; per-case checks and the judge follow
+    - type: is-json
+      value: file://schemas/triage.schema.json
+      metric: schema
+    - type: latency
+      threshold: 15000      # ms
+    - type: cost
+      threshold: 0.001      # USD per call

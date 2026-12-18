@@ -1,0 +1,15 @@
+{
+  "name": "eval-kit",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Portable LLM eval kit: golden datasets, rubrics, promptfoo adapters, regression compare.",
+  "license": "MIT",
+  "type": "module",
+  "bin": { "eval-kit": "bin/eval-kit.js" },
+  "engines": { "node": ">=22.22" },
+  "scripts": {
+    "test": "node --test",
+    "example:serve:v1": "node -e \"process.env.PROMPT_VERSION='v1'; import('./examples/ticket-triage/server.js')\"",
+    "example:serve:v2": "node -e \"process.env.PROMPT_VERSION='v2'; import('./examples/ticket-triage/server.js')\""
+  }
+}

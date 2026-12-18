@@ -1,0 +1,14 @@
+# HTTP adapter: POST the ticket to the running service, map its reply for promptfoo.
+id: http://localhost:8787/triage
+label: ticket-triage-http
+config:
+  method: POST
+  headers: { Content-Type: application/json }
+  body: { ticket: '{{prompt}}' }
+  transformResponse: |
+    ({
+      output: json.result ? JSON.stringify(json.result) : json.raw,
+      tokenUsage: { prompt: json.usage.input_tokens, completion: json.usage.output_tokens, total: json.usage.input_tokens + json.usage.output_tokens },
+      cost: (json.usage.input_tokens * 0.10 + json.usage.output_tokens * 0.50) / 1e6,
+      metadata: { model: json.model, promptVersion: json.promptVersion }
+    })

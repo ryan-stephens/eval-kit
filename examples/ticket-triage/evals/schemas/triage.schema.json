@@ -1,0 +1,11 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "required": ["category", "priority", "summary"],
+  "additionalProperties": false,
+  "properties": {
+    "category": { "enum": ["billing", "bug", "account_access", "feature_request", "other"] },
+    "priority": { "enum": ["low", "normal", "high", "urgent"] },
+    "summary": { "type": "string", "minLength": 1, "maxLength": 300 }
+  }
+}

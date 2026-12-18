@@ -1,0 +1,7 @@
+node_modules/
+.env
+.env.*
+# Full run outputs can contain company data: they never leave the machine. Summaries (evals/summaries/) are committed.
+evals/results/
+**/evals/results/
+.scratch/

@@ -1,0 +1,11 @@
+[
+  { "id": "kb-refunds", "title": "Refunds and duplicate charges", "text": "How refunds work, how long a refund takes, and what to do when an invoice was charged twice." },
+  { "id": "kb-invoices", "title": "Download invoices and receipts", "text": "Find past invoices, download a receipt, change the billing email on an invoice." },
+  { "id": "kb-password", "title": "Reset your password", "text": "Reset a forgotten password; what to do when the reset email does not arrive; check spam." },
+  { "id": "kb-sso", "title": "Single sign-on (SSO) troubleshooting", "text": "SAML SSO login errors, identity provider certificate expiry, team cannot sign in." },
+  { "id": "kb-status", "title": "Service status and outages", "text": "Check the status page during an outage; API 503 errors; incident updates." },
+  { "id": "kb-api-errors", "title": "API error codes", "text": "What API error codes 401, 429, 500 and 503 mean, retries and rate limits." },
+  { "id": "kb-export", "title": "Export projects to CSV", "text": "Export a project to CSV; large exports time out, use the async export instead." },
+  { "id": "kb-security", "title": "Suspicious account activity", "text": "Rotate API keys, review sign-in history and unknown IP addresses, enable two-factor authentication." },
+  { "id": "kb-roadmap", "title": "Feature requests and roadmap", "text": "How to request a feature such as dark mode or a Linux CLI, and where the public roadmap lives." }
+]
