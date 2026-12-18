@@ -1,0 +1,13 @@
+# Same suite through the CLI adapter. An exec adapter reports no tokens or cost, so there is no `cost` check here.
+description: ticket-triage (CLI)
+prompts:
+  - '{{ticket}}'
+providers:
+  - file://adapters/cli.yaml
+defaultTest:
+  assert:
+    - type: is-json
+      value: file://schemas/triage.schema.json
+      metric: schema
+    - type: latency
+      threshold: 15000

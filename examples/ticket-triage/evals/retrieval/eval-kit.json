@@ -1,0 +1,8 @@
+{
+  "promptfooConfig": "promptfooconfig.yaml",
+  "dataset": "datasets/golden.jsonl",
+  "expectedCheck": "none",
+  "repeat": 1,
+  "maxCostUsd": 0.5,
+  "sut": { "estCostPerCaseUsd": 0, "parameters": { "k": 3, "retriever": "keyword-overlap" } }
+}

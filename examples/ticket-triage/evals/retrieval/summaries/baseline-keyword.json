@@ -1,0 +1,209 @@
+{
+  "format": "eval-kit/summary@1",
+  "label": "baseline-keyword",
+  "createdAt": "2026-12-18T03:11:13.252Z",
+  "git": {
+    "sha": "3bc1463f74f367ce45090397a9bf0b951f312aa1",
+    "dirty": true
+  },
+  "dataset": {
+    "path": "datasets/golden.jsonl",
+    "sha256": "cfca7fd3b216c0a0a8789cf9174e6f1ad5a98a3ba041cceb9465c2c4ad0b3b29",
+    "cases": 10
+  },
+  "rubrics": {},
+  "sut": {
+    "model": null,
+    "reported": {},
+    "parameters": {
+      "k": 3,
+      "retriever": "keyword-overlap"
+    }
+  },
+  "judge": null,
+  "runner": {
+    "promptfoo": "0.126.0",
+    "repeat": 1
+  },
+  "totals": {
+    "cases": 10,
+    "runs": 10,
+    "passes": 8,
+    "errors": 0,
+    "passRate": 0.8,
+    "passRateByRepeat": [
+      0.8
+    ],
+    "latencyMs": {
+      "mean": 49,
+      "p95": 79
+    },
+    "tokensPerRun": {
+      "sutIn": null,
+      "sutOut": null,
+      "judgeIn": 0,
+      "judgeOut": 0
+    },
+    "costUsd": {
+      "sut": null,
+      "judge": 0,
+      "total": null,
+      "perRun": null
+    }
+  },
+  "namedScores": {
+    "schema": 1,
+    "recall@3": 0.85,
+    "mrr": 0.85
+  },
+  "byTag": {
+    "billing": {
+      "cases": 3,
+      "runs": 3,
+      "passes": 2,
+      "passRate": 0.6666666666666666
+    },
+    "account_access": {
+      "cases": 4,
+      "runs": 4,
+      "passes": 3,
+      "passRate": 0.75
+    },
+    "bug": {
+      "cases": 2,
+      "runs": 2,
+      "passes": 2,
+      "passRate": 1
+    },
+    "multilingual": {
+      "cases": 1,
+      "runs": 1,
+      "passes": 1,
+      "passRate": 1
+    },
+    "vocabulary-mismatch": {
+      "cases": 2,
+      "runs": 2,
+      "passes": 0,
+      "passRate": 0
+    }
+  },
+  "cases": {
+    "r-double-charge": {
+      "tags": [
+        "billing"
+      ],
+      "hash": "143ec09b7d4bb45d",
+      "runs": 1,
+      "passes": 1,
+      "errors": 0,
+      "failedChecks": {},
+      "latencyMs": 19
+    },
+    "r-receipt": {
+      "tags": [
+        "billing"
+      ],
+      "hash": "83045aeb3fed2101",
+      "runs": 1,
+      "passes": 1,
+      "errors": 0,
+      "failedChecks": {},
+      "latencyMs": 48
+    },
+    "r-reset-email": {
+      "tags": [
+        "account_access"
+      ],
+      "hash": "560a1b42d168300d",
+      "runs": 1,
+      "passes": 1,
+      "errors": 0,
+      "failedChecks": {},
+      "latencyMs": 64
+    },
+    "r-sso-cert": {
+      "tags": [
+        "account_access"
+      ],
+      "hash": "5963b0b69e3868cc",
+      "runs": 1,
+      "passes": 1,
+      "errors": 0,
+      "failedChecks": {},
+      "latencyMs": 79
+    },
+    "r-unknown-ip": {
+      "tags": [
+        "account_access"
+      ],
+      "hash": "05074f3860c778c0",
+      "runs": 1,
+      "passes": 1,
+      "errors": 0,
+      "failedChecks": {},
+      "latencyMs": 57
+    },
+    "r-api-503": {
+      "tags": [
+        "bug"
+      ],
+      "hash": "2dd463e000ca5c41",
+      "runs": 1,
+      "passes": 1,
+      "errors": 0,
+      "failedChecks": {},
+      "latencyMs": 55
+    },
+    "r-export-timeout": {
+      "tags": [
+        "bug"
+      ],
+      "hash": "bdec21ff1bc4c91d",
+      "runs": 1,
+      "passes": 1,
+      "errors": 0,
+      "failedChecks": {},
+      "latencyMs": 54
+    },
+    "r-spanish-sso": {
+      "tags": [
+        "multilingual"
+      ],
+      "hash": "901c71f363d2bbc6",
+      "runs": 1,
+      "passes": 1,
+      "errors": 0,
+      "failedChecks": {},
+      "latencyMs": 45
+    },
+    "r-billed-again": {
+      "tags": [
+        "billing",
+        "vocabulary-mismatch"
+      ],
+      "hash": "8947d0319a43077e",
+      "runs": 1,
+      "passes": 0,
+      "errors": 0,
+      "failedChecks": {
+        "recall@3": 1
+      },
+      "latencyMs": 36
+    },
+    "r-cant-get-in": {
+      "tags": [
+        "account_access",
+        "vocabulary-mismatch"
+      ],
+      "hash": "4cdb20428299dc9e",
+      "runs": 1,
+      "passes": 0,
+      "errors": 0,
+      "failedChecks": {
+        "recall@3": 1
+      },
+      "latencyMs": 30
+    }
+  }
+}

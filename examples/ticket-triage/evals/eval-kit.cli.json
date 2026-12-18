@@ -1,0 +1,18 @@
+{
+  "promptfooConfig": "promptfooconfig.cli.yaml",
+  "dataset": "datasets/golden.jsonl",
+  "rubric": "rubrics/triage-summary.v1.md",
+  "repeat": 1,
+  "maxCostUsd": 0.5,
+  "sut": {
+    "model": "claude-haiku-5-5",
+    "pricePerMTok": { "input": 0.10, "output": 0.50 },
+    "estTokensPerCase": { "input": 500, "output": 80 },
+    "parameters": { "max_tokens": 400, "effort": "low" }
+  },
+  "judge": {
+    "provider": "anthropic:messages:claude-haiku-5-5",
+    "pricePerMTok": { "input": 0.10, "output": 0.50 },
+    "estTokensPerCase": { "input": 600, "output": 600 }
+  }
+}

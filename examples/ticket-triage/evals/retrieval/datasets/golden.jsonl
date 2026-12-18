@@ -1,0 +1,10 @@
+{"id":"r-double-charge","input":{"query":"I was charged twice for my invoice, please refund one"},"expected":{"relevant_ids":["kb-refunds"]},"tags":["billing"]}
+{"id":"r-receipt","input":{"query":"where can I download a receipt for last month"},"expected":{"relevant_ids":["kb-invoices"]},"tags":["billing"]}
+{"id":"r-reset-email","input":{"query":"password reset email never arrives"},"expected":{"relevant_ids":["kb-password"]},"tags":["account_access"]}
+{"id":"r-sso-cert","input":{"query":"team cannot sign in with SSO, certificate error"},"expected":{"relevant_ids":["kb-sso"]},"tags":["account_access"]}
+{"id":"r-unknown-ip","input":{"query":"sign-ins from an unknown IP and our API keys were used"},"expected":{"relevant_ids":["kb-security"]},"tags":["account_access"]}
+{"id":"r-api-503","input":{"query":"all API calls return 503"},"expected":{"relevant_ids":["kb-status","kb-api-errors"]},"tags":["bug"]}
+{"id":"r-export-timeout","input":{"query":"CSV export of a big project times out"},"expected":{"relevant_ids":["kb-export"]},"tags":["bug"]}
+{"id":"r-spanish-sso","input":{"query":"no puedo iniciar sesión con SSO"},"expected":{"relevant_ids":["kb-sso"]},"tags":["multilingual"]}
+{"id":"r-billed-again","input":{"query":"my card got billed again for the same month"},"expected":{"relevant_ids":["kb-refunds"]},"tags":["billing","vocabulary-mismatch"]}
+{"id":"r-cant-get-in","input":{"query":"locked out, can't get into my account after changing phones"},"expected":{"relevant_ids":["kb-password","kb-security"]},"tags":["account_access","vocabulary-mismatch"]}
