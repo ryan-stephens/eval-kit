@@ -1,7 +1,7 @@
 {
   "promptfooConfig": "promptfooconfig.yaml",
   "dataset": "datasets/golden.jsonl",
-  "rubric": "rubrics/triage-summary.v1.md",
+  "rubric": "rubrics/triage-summary.v2.md",
   "repeat": 3,
   "maxCostUsd": 0.5,
   "sut": {
