@@ -58,6 +58,15 @@ test('a judge or rubric change is flagged', () => {
   assert.equal(r.warnings.length, 2);
 });
 
+test('a judge given as {id, config} (Azure) is flagged only when it differs', () => {
+  const azure = (apiVersion) => ({ id: 'azure:chat:judge', config: { apiHost: 'contoso.openai.azure.com', apiVersion } });
+  const base = summary({ a: [3, 3] }, { judge: azure('2024-10-21') });
+  assert.deepEqual(compareSummaries(base, summary({ a: [3, 3] }, { judge: azure('2024-10-21') })).warnings, []);
+  const r = compareSummaries(base, summary({ a: [3, 3] }, { judge: azure('2025-01-01') }));
+  assert.match(r.warnings[0], /judge changed: .*2024-10-21.* -> .*2025-01-01/);
+  assert.doesNotMatch(renderReport(base, base, compareSummaries(base, base)), /object Object/);
+});
+
 test('exit code: 0 without regressions, 1 with regressions, 2 when refused', () => {
   const dir = mkdtempSync(join(tmpdir(), 'eval-kit-'));
   const write = (name, s) => { const p = join(dir, name); writeFileSync(p, JSON.stringify(s)); return p; };

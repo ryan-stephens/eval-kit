@@ -69,6 +69,12 @@ test('summary counts passes per case and per repeat, and contains no outputs or 
   assert.doesNotMatch(JSON.stringify(s), /SECRET/);
 });
 
+test('a judge provider object is recorded without its credentials', () => {
+  const provider = { id: 'azure:chat:judge', config: { apiHost: 'contoso.openai.azure.com', apiVersion: '2024-10-21', apiKey: 'SECRET1', azureClientSecret: 'SECRET2', headers: { Authorization: 'SECRET3' } } };
+  const s = summarize({ results: { results: [pfResult('a', 0, true)] } }, { label: 'x', config: { judge: { provider } }, cases: [], dataset: {}, rubrics: {}, params: {}, repeat: 1 });
+  assert.deepEqual(s.judge.provider, { id: 'azure:chat:judge', config: { apiHost: 'contoso.openai.azure.com', apiVersion: '2024-10-21' } });
+});
+
 test('calibration: agreement and Cohen\'s kappa', () => {
   const runs = ['a', 'b', 'c', 'd'].map((id, i) => ({ key: `${id}#0`, judgePass: i < 3 }));
   const labels = [
