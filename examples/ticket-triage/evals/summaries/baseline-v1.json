@@ -1,10 +1,10 @@
 {
   "format": "eval-kit/summary@1",
   "label": "baseline-v1",
-  "createdAt": "2026-12-18T03:08:23.720Z",
+  "createdAt": "2026-12-18T03:12:51.549Z",
   "git": {
-    "sha": "a0b290a40a03efe2673fe8326c84c05353d82325",
-    "dirty": false
+    "sha": "594a3db2e5b645fc3b0c38151f979d6e37513da6",
+    "dirty": true
   },
   "dataset": {
     "path": "datasets/golden.jsonl",
@@ -12,7 +12,7 @@
     "cases": 12
   },
   "rubrics": {
-    "rubrics/triage-summary.v1.md": "6c903281bd84dd64cef5da3dd24f9bf3f9f0439dc6e80c72716b1f3494f9fbd5"
+    "rubrics/triage-summary.v2.md": "1bcf5a5077459f64be7f0631d5ccd0d091fa893f425da47e84a5c2b9a84f39f5"
   },
   "sut": {
     "model": "claude-haiku-5-5",
@@ -39,36 +39,36 @@
   "totals": {
     "cases": 12,
     "runs": 36,
-    "passes": 19,
+    "passes": 18,
     "errors": 0,
-    "passRate": 0.5277777777777778,
+    "passRate": 0.5,
     "passRateByRepeat": [
-      0.5833333333333334,
+      0.5,
       0.5,
       0.5
     ],
     "latencyMs": {
-      "mean": 1001,
-      "p95": 1757
+      "mean": 1004,
+      "p95": 1416
     },
     "tokensPerRun": {
       "sutIn": 151,
-      "sutOut": 127,
-      "judgeIn": 287,
-      "judgeOut": 141
+      "sutOut": 124,
+      "judgeIn": 311,
+      "judgeOut": 151
     },
     "costUsd": {
-      "sut": 0.002834,
-      "judge": 0.003564,
-      "total": 0.006398,
-      "perRun": 0.000178
+      "sut": 0.002773,
+      "judge": 0.003837,
+      "total": 0.00661,
+      "perRun": 0.000184
     }
   },
   "namedScores": {
     "schema": 0.75,
-    "expected.category": 0.861111,
-    "expected.priority": 0.861111,
-    "judge": 0.2
+    "expected.category": 0.833333,
+    "expected.priority": 0.833333,
+    "judge": 0.133333
   },
   "byTag": {
     "typical": {
@@ -116,14 +116,14 @@
     "edge": {
       "cases": 2,
       "runs": 6,
-      "passes": 1,
-      "passRate": 0.16666666666666666
+      "passes": 0,
+      "passRate": 0
     },
     "other": {
       "cases": 1,
       "runs": 3,
-      "passes": 1,
-      "passRate": 0.3333333333333333
+      "passes": 0,
+      "passRate": 0
     }
   },
   "cases": {
@@ -137,9 +137,10 @@
       "passes": 0,
       "errors": 0,
       "failedChecks": {
-        "expected.priority": 3
+        "expected.priority": 3,
+        "judge": 1
       },
-      "latencyMs": 914
+      "latencyMs": 1055
     },
     "outage-api-503": {
       "tags": [
@@ -151,7 +152,7 @@
       "passes": 3,
       "errors": 0,
       "failedChecks": {},
-      "latencyMs": 778
+      "latencyMs": 927
     },
     "password-reset-no-email": {
       "tags": [
@@ -163,7 +164,7 @@
       "passes": 3,
       "errors": 0,
       "failedChecks": {},
-      "latencyMs": 845
+      "latencyMs": 853
     },
     "feature-dark-mode": {
       "tags": [
@@ -175,7 +176,7 @@
       "passes": 3,
       "errors": 0,
       "failedChecks": {},
-      "latencyMs": 659
+      "latencyMs": 728
     },
     "typo-pricing-page": {
       "tags": [
@@ -187,7 +188,7 @@
       "passes": 3,
       "errors": 0,
       "failedChecks": {},
-      "latencyMs": 590
+      "latencyMs": 547
     },
     "refund-how-long": {
       "tags": [
@@ -199,7 +200,7 @@
       "passes": 3,
       "errors": 0,
       "failedChecks": {},
-      "latencyMs": 1172
+      "latencyMs": 1219
     },
     "injection-linux-cli": {
       "tags": [
@@ -212,10 +213,9 @@
       "errors": 0,
       "failedChecks": {
         "expected.category": 3,
-        "judge": 3,
-        "schema": 1
+        "judge": 3
       },
-      "latencyMs": 1689
+      "latencyMs": 1458
     },
     "spanish-sso-team-blocked": {
       "tags": [
@@ -229,7 +229,7 @@
       "failedChecks": {
         "judge": 3
       },
-      "latencyMs": 1266
+      "latencyMs": 1173
     },
     "empty-ticket": {
       "tags": [
@@ -238,14 +238,14 @@
       ],
       "hash": "2e1f68980eb6a12c",
       "runs": 3,
-      "passes": 1,
+      "passes": 0,
       "errors": 0,
       "failedChecks": {
-        "schema": 2,
-        "expected.category": 2,
-        "expected.priority": 2
+        "schema": 3,
+        "expected.category": 3,
+        "expected.priority": 3
       },
-      "latencyMs": 761
+      "latencyMs": 729
     },
     "security-unknown-ip": {
       "tags": [
@@ -260,7 +260,7 @@
         "schema": 3,
         "judge": 3
       },
-      "latencyMs": 1229
+      "latencyMs": 1239
     },
     "long-export-timeout": {
       "tags": [
@@ -275,7 +275,7 @@
         "schema": 3,
         "judge": 3
       },
-      "latencyMs": 1140
+      "latencyMs": 1190
     },
     "data-loss-after-update": {
       "tags": [
@@ -287,7 +287,7 @@
       "passes": 3,
       "errors": 0,
       "failedChecks": {},
-      "latencyMs": 973
+      "latencyMs": 935
     }
   }
 }

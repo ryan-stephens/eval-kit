@@ -1,0 +1,5 @@
+# CLI adapter: runs `<command> <prompt> <options-json> <context-json>` once per case; stdout is the output.
+# The context JSON carries every case input as vars. No shell: wrap pipes or redirects in a script.
+# Reports no tokens or cost: remove the `cost` check and set sut.estCostPerCaseUsd or estTokensPerCase in eval-kit.json.
+id: 'exec: dotnet run --project ../src/Extractor.Cli --'   # or 'exec: python -m myapp.cli', 'exec: node cli.js'
+label: sut-cli

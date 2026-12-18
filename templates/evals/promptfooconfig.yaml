@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=https://promptfoo.dev/config-schema.json
+# Tests come from datasets/golden.jsonl through eval-kit (eval-kit.json); don't add `tests:` here.
+description: REPLACE-feature-name
+prompts:
+  - '{{input}}'   # a string `input` arrives as {{input}}; an object `input` as its own keys, e.g. '{{question}}'
+providers:
+  - file://adapters/http.yaml   # or file://adapters/exec.yaml
+defaultTest:
+  assert:
+    # Deterministic checks on every case, cheapest first. Each case's `expected` checks, its own `assert` list,
+    # then the judge (only for cases with `criteria`) run after these.
+    - type: is-json             # structured output: valid JSON that matches the schema. Delete for plain-text answers.
+      value: file://schemas/output.schema.json
+      metric: schema
+    - type: latency             # ms per call
+      threshold: 10000
+    - type: cost                # USD per call; needs an adapter that reports cost (HTTP template does, exec can't)
+      threshold: 0.01
+    # More types: contains, icontains, not-contains, regex, equals, javascript.
+    # https://www.promptfoo.dev/docs/configuration/expected-outputs/

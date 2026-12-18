@@ -1,0 +1,19 @@
+# HTTP adapter: one POST per case to the running system under test. {{prompt}} is the rendered prompt
+# from promptfooconfig.yaml (usually just the case input). Secrets come from the environment.
+id: http://localhost:8080/api/answer
+label: sut-http
+config:
+  method: POST
+  headers:
+    Content-Type: application/json
+    Authorization: 'Bearer {{env.SUT_TOKEN}}'
+  body: { question: '{{prompt}}' }
+  # output must be a string. Report tokens, cost (USD; prices per MTok, keep in sync with eval-kit.json)
+  # and metadata.model if the service returns them: they land in the run summary.
+  transformResponse: |
+    ({
+      output: typeof json.answer === 'string' ? json.answer : JSON.stringify(json.answer),
+      tokenUsage: json.usage && { prompt: json.usage.input_tokens, completion: json.usage.output_tokens, total: json.usage.input_tokens + json.usage.output_tokens },
+      cost: json.usage && (json.usage.input_tokens * 0.10 + json.usage.output_tokens * 0.50) / 1e6,
+      metadata: { model: json.model }
+    })

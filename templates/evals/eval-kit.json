@@ -1,0 +1,18 @@
+{
+  "promptfooConfig": "promptfooconfig.yaml",
+  "dataset": "datasets/golden.jsonl",
+  "rubric": "rubrics/answer-quality.v1.md",
+  "repeat": 3,
+  "maxCostUsd": 5,
+  "sut": {
+    "model": "REPLACE-with-the-model-id-the-system-calls",
+    "pricePerMTok": { "input": 0.10, "output": 0.50 },
+    "estTokensPerCase": { "input": 1500, "output": 300 },
+    "parameters": { "temperature": 0, "retrieval_top_k": 5 }
+  },
+  "judge": {
+    "provider": "anthropic:messages:claude-haiku-5-5",
+    "pricePerMTok": { "input": 0.10, "output": 0.50 },
+    "estTokensPerCase": { "input": 1200, "output": 600 }
+  }
+}

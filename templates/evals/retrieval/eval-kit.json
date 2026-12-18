@@ -1,0 +1,8 @@
+{
+  "promptfooConfig": "promptfooconfig.yaml",
+  "dataset": "datasets/golden.jsonl",
+  "expectedCheck": "none",
+  "repeat": 1,
+  "maxCostUsd": 1,
+  "sut": { "estCostPerCaseUsd": 0.0001, "parameters": { "k": 5, "index": "REPLACE-index-name" } }
+}

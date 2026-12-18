@@ -1,0 +1,32 @@
+# Retrieval scored on its own, separate from answer quality: recall@k and MRR against the labeled
+# relevant doc IDs in each case's expected.relevant_ids. The retriever must return a ranked list of IDs.
+description: REPLACE-feature-name retrieval
+prompts:
+  - '{{query}}'
+providers:
+  - id: http://localhost:8080/api/search
+    label: retriever
+    config:
+      method: POST
+      headers: { Content-Type: application/json }
+      body: { query: '{{prompt}}', top: 5 }
+      transformResponse: 'JSON.stringify(json.results.map((r) => r.id))'
+defaultTest:
+  assert:
+    - type: is-json
+      metric: schema
+    - type: javascript          # pass = every relevant doc is in the top k
+      metric: recall@5
+      value: |
+        const k = 5;
+        const got = JSON.parse(output).slice(0, k);
+        const want = context.vars.expected.relevant_ids;
+        const found = want.filter((id) => got.includes(id)).length;
+        return { pass: found === want.length, score: found / want.length, reason: `recall@${k}: ${found}/${want.length}` };
+    - type: javascript          # reciprocal rank of the first relevant doc; a score, never fails the case
+      metric: mrr
+      value: |
+        const got = JSON.parse(output);
+        const want = context.vars.expected.relevant_ids;
+        const rank = got.findIndex((id) => want.includes(id)) + 1;
+        return { pass: true, score: rank ? 1 / rank : 0, reason: rank ? `first relevant at rank ${rank}` : 'no relevant doc returned' };

@@ -1,0 +1,2 @@
+{"id":"r-refund-window","input":{"query":"how long do refunds take"},"expected":{"relevant_ids":["policy-refunds"]},"tags":["billing"]}
+{"id":"r-sso-error","input":{"query":"SSO login fails with certificate error"},"expected":{"relevant_ids":["kb-sso","kb-certificates"]},"tags":["account_access"]}
