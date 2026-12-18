@@ -1,5 +1,8 @@
 # CLI adapter: runs `<command> <prompt> <options-json> <context-json>` once per case; stdout is the output.
 # The context JSON carries every case input as vars. No shell: wrap pipes or redirects in a script.
 # Reports no tokens or cost: remove the `cost` check and set sut.estCostPerCaseUsd or estTokensPerCase in eval-kit.json.
+# The prompt goes on the command line twice (as the argument and inside the context JSON). On Windows the whole
+# command line is capped at 32767 characters, so inputs over ~15k characters fail with "spawn ENAMETOOLONG":
+# use the HTTP adapter for long documents.
 id: 'exec: dotnet run --project ../src/Extractor.Cli --'   # or 'exec: python -m myapp.cli', 'exec: node cli.js'
 label: sut-cli

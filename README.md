@@ -50,6 +50,17 @@ Each case needs at least one of `expected`, `criteria` or `assert`. Use syntheti
 2. **Retrieval**, scored separately from answers: recall@k and MRR against labeled relevant doc IDs (`retrieval/`).
 3. **LLM judge**, only for cases with `criteria`, using a rubric file and a pinned judge model (`judge.provider` in `eval-kit.json`). It runs after the deterministic checks. Calibrate it against your own labels before trusting it ([docs/judge-calibration.md](docs/judge-calibration.md)).
 
+`judge.provider` is any [promptfoo provider](https://www.promptfoo.dev/docs/providers/): an id string such as `anthropic:messages:claude-haiku-5-5` (reads `ANTHROPIC_API_KEY`, billed per token by the Anthropic API, not a Claude subscription), or an object with an id and config. An Azure OpenAI / Foundry deployment, named by deployment:
+
+```json
+"judge": {
+  "provider": { "id": "azure:chat:<deployment-name>", "config": { "apiHost": "<resource>.openai.azure.com", "apiVersion": "2024-10-21", "temperature": 0 } },
+  "pricePerMTok": { "input": 0.15, "output": 0.60 }
+}
+```
+
+Auth comes from the environment: `AZURE_API_KEY`, or Entra ID through a service principal (`AZURE_CLIENT_ID`, `AZURE_CLIENT_SECRET`, `AZURE_TENANT_ID`), or else the `az login` session (Azure CLI credential; in Azure DevOps, run the eval inside an `AzureCLI@2` task). Never put keys in `eval-kit.json`; the summary records the provider's id and config without credential fields.
+
 A case passes a run when every check passes. Runs repeat (`repeat`, default 3 in the templates) because LLM output varies; the summary reports the pass rate over all runs and the spread across repeats.
 
 ### Commands
@@ -95,7 +106,7 @@ node bin/eval-kit.js show      <summary.json>
 
 Run it end to end (about $0.007 per 36-call run; the summaries committed here were made with labels `baseline-v1` and `candidate-v2`, so use other labels to keep them):
 
-`ANTHROPIC_API_KEY` must be set in both terminals, from your secret store. The example reads it from the environment only.
+`ANTHROPIC_API_KEY` must be set in both terminals, from your secret store. The example reads it from the environment only. The commands below are bash; in PowerShell set variables with `$env:ANTHROPIC_API_KEY = '...'` and `$env:PROMPT_VERSION = 'v2'` on their own line (they stay set for that session).
 
 ```bash
 npm test                                   # kit unit tests, no API calls
